@@ -75,7 +75,7 @@ Each program asks for the length of the reference string, the string itself (spa
 printf '20\n7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1\n3\n' | ./lru
 ```
 
-The FIFO trace always draws four frame columns and fills the unused ones with `-`.
+The FIFO trace draws one column per frame and fills the unused ones with `-`.
 
 `solution.cpp` is an unrelated practice problem and not part of the project.
 

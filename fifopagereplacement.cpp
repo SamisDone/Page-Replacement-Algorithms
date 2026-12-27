@@ -6,7 +6,7 @@
 using namespace std;
 
 // Function to print the current memory state (frames)
-void printFrames(queue<int> q) {
+void printFrames(queue<int> q, int capacity) {
     vector<int> temp;
     while (!q.empty()) {
         temp.push_back(q.front());
@@ -18,7 +18,7 @@ void printFrames(queue<int> q) {
     }
 
     // Fill with empty slots if needed
-    for (int i = temp.size(); i < 4; ++i)
+    for (int i = temp.size(); i < capacity; ++i)
         cout << setw(3) << "-";
 }
 
@@ -42,11 +42,11 @@ int pageFaults(int pages[], int n, int capacity) {
 
             s.insert(pages[i]);
             indexes.push(pages[i]);
-            printFrames(indexes);
+            printFrames(indexes, capacity);
             cout << "\tPage Fault";
             page_faults++;
         } else { // Page Hit
-            printFrames(indexes);
+            printFrames(indexes, capacity);
             cout << "\tHit";
         }
 
